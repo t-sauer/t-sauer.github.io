@@ -143,7 +143,8 @@ a {
 
 /* Safari 26 ignores theme-color and tints its bars from fixed/sticky elements touching the
    screen edges, which picked up the sticky cards' colours. These strips sit over the frame gap
-   so it always finds the frame colour there instead. */
+   so it always finds the frame colour there instead. They come last in the markup so nothing
+   is painted above them. */
 .edge {
   position: fixed;
   left: 0;
