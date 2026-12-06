@@ -129,7 +129,9 @@ a {
   background: var(--bg);
   color: var(--fg);
   border-radius: 28px;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+  /* falls only upward, onto the card it covers: the negative spread keeps the blur out of the
+     frame gaps at the sides, which would otherwise look darker than Safari's frame-coloured bars */
+  box-shadow: 0 -40px 40px -40px rgba(0, 0, 0, 0.5);
   overflow: clip;
 }
 
@@ -143,7 +145,8 @@ a {
 
 /* Safari 26 ignores theme-color and tints its bars from fixed/sticky elements touching the
    screen edges, which picked up the sticky cards' colours. These strips sit over the frame gap
-   so it always finds the frame colour there instead. */
+   so it always finds the frame colour there instead. They come last in the markup so nothing
+   is painted above them. */
 .edge {
   position: fixed;
   left: 0;
