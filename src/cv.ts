@@ -80,7 +80,7 @@ export const initCv = () => {
     const topOf = (month: number) => (now - month) * monthHeight;
     const height = (now - firstYear * 12 + 1) * monthHeight;
 
-    const parts = ['<div class="track"><div class="cover"></div></div>'];
+    const parts = ['<div class="track"><div class="fill"></div></div>'];
     for (let year = today.getFullYear(); year >= firstYear; year--) {
       const top = year === today.getFullYear() ? 0 : topOf(year * 12 + 11);
       parts.push(
@@ -97,6 +97,8 @@ export const initCv = () => {
       );
     }
     decor.innerHTML = parts.join('');
+    fill = decor.querySelector<HTMLElement>('.fill');
+    lastFill = -1;
 
     for (const entry of entries) {
       entry.el.style.top = `${topOf(entry.end)}px`;
@@ -108,11 +110,32 @@ export const initCv = () => {
     measure();
   };
 
-  // The line itself is pure CSS (see .rail .track): it's filled down to a reading line on the
-  // screen. All that's left here is placing that line, and lighting up whatever passes it.
+  // The line is filled down to a reading line on the screen, and whatever passes that line
+  // lights up.
   const card = rail.closest<HTMLElement>('.slide');
   let observer: IntersectionObserver | undefined;
   let read = 0;
+  let fill: HTMLElement | null = null;
+  let lastFill = -1;
+  let frame = 0;
+
+  // Measured on every frame rather than with a sticky element: Safari on iOS only partly
+  // repainted the sticky cover (inside the sticky, scaled card) while its toolbars collapsed
+  // or expanded. The rect is the scaled one, so it also stays right while the card recedes.
+  const paint = () => {
+    frame = 0;
+    if (!fill) return;
+    const rect = rail.getBoundingClientRect();
+    const ratio = rect.height
+      ? Math.min(1, Math.max(0, (read - rect.top) / rect.height))
+      : 0;
+    if (ratio === lastFill) return;
+    lastFill = ratio;
+    fill.style.scale = `1 ${ratio}`;
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(paint);
+  };
 
   const measure = () => {
     const viewport = window.innerHeight;
@@ -134,9 +157,9 @@ export const initCv = () => {
       line = Math.max(line, stick + offset + rail.offsetHeight + 4);
     }
     line = Math.round(Math.min(line, viewport - 2));
+    schedule();
     if (line === read && observer) return;
     read = line;
-    rail.style.setProperty('--read', `${read}px`);
 
     // anything above the reading line is lit (the huge top margin catches nodes that were
     // scrolled past in one go)
@@ -158,6 +181,8 @@ export const initCv = () => {
 
   // heights change as web fonts arrive
   if (card) new ResizeObserver(measure).observe(card);
+
+  window.addEventListener('scroll', schedule, { passive: true });
 
   let wasNarrow = window.innerWidth < 600;
   window.addEventListener('resize', () => {

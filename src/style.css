@@ -576,10 +576,10 @@ a {
   color: var(--ac);
 }
 
-/* The axis is filled up to a reading line on the screen (--read, set by cv.ts) without any
-   animation: the accent line is always full, and a grey cover sticks at the reading line and
-   hides everything below it. Sticky elements can't leave their container, so the cover comes
-   to rest at the bottom of the rail and the line is full. */
+/* The axis is filled down to a reading line on the screen (set by cv.ts as the page scrolls):
+   the grey track holds an accent fill that's only ever scaled, so it can be animated by the
+   compositor. (A sticky cover used to do this without JS, but Safari on iOS repainted it
+   only partly while its toolbars collapsed or expanded, leaving gaps in the line.) */
 .rail .track {
   position: absolute;
   z-index: 1; /* above the year ticks, which come later in the markup */
@@ -587,24 +587,14 @@ a {
   top: 0;
   bottom: 0;
   width: 2px;
-  overflow: clip;
-  background: var(--ac);
-}
-
-.rail .cover {
-  position: sticky;
-  top: var(--read, 58svh);
-  height: 0;
-}
-
-.rail .cover::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 5000px; /* enough to reach the bottom of any rail; the track clips the rest */
   background: var(--ln);
+}
+
+.rail .fill {
+  height: 100%;
+  background: var(--ac);
+  transform-origin: 50% 0;
+  scale: 1 0;
 }
 
 .band {
