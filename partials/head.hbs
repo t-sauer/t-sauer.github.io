@@ -6,16 +6,7 @@
 {{#if keywords}}
 <meta name="keywords" content="{{ keywords }}" />
 {{/if}}
-<meta
-  name="theme-color"
-  content="#282525"
-  media="(prefers-color-scheme: dark)"
-/>
-<meta
-  name="theme-color"
-  content="#f5f2ee"
-  media="(prefers-color-scheme: light)"
-/>
+<meta name="theme-color" content="#2a1912" />
 <link rel="canonical" href="{{ canonical }}" />
 
 <!-- Open Graph / Facebook -->
@@ -35,6 +26,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png" />
 
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<script>
+  document.documentElement.classList.add('js');
+</script>
 
 <link rel="stylesheet" href="/src/style.css" />
 <script type="module" src="/src/main.ts"></script>

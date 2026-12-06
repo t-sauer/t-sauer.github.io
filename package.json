@@ -11,7 +11,8 @@
     "format:check": "prettier . --check"
   },
   "devDependencies": {
-    "@types/three": "^0.183.1",
+    "@fontsource-variable/manrope": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vite": "^8.0.2",

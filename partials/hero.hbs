@@ -1,19 +1,23 @@
-<header class="hero">
-  {{#if eyebrow}}
-  <p class="eyebrow">{{ eyebrow }}</p>
-  {{/if}}
-  {{#if show_back}}
-  <nav class="hero-nav" aria-label="Page">
+<header class="slide page-head">
+  <canvas class="backdrop" data-contours aria-hidden="true"></canvas>
+  <div class="inner">
+    {{#if show_back}}
     <a class="back-link" href="/">← Back</a>
-  </nav>
-  {{/if}}
-  <h1>{{ title }}</h1>
-  <p class="lead">
-    {{ lead }}
-    {{#if lead_secondary}}
-    <span class="lead-secondary">
-      {{ lead_secondary }}
-    </span>
     {{/if}}
-  </p>
+    {{#if eyebrow}}
+    <p class="label r">{{ eyebrow }}</p>
+    {{/if}}
+    <h1 class="r" style="--i: 1">
+      {{ title }}
+      {{#if title_alt}}
+      <i lang="de">{{ title_alt }}</i>
+      {{/if}}
+    </h1>
+    <p class="lead r" style="--i: 2">
+      {{ lead }}
+      {{#if lead_secondary}}
+      <span class="lead-secondary">{{ lead_secondary }}</span>
+      {{/if}}
+    </p>
+  </div>
 </header>

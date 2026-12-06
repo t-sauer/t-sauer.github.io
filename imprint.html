@@ -16,33 +16,42 @@
     <main class="page">
       {{> hero
         eyebrow="Legal"
-        title="Impressum / Imprint"
+        title="Imprint"
+        title_alt="Impressum"
         lead="Angaben gemäß § 5 TMG und Informationen zur inhaltlich verantwortlichen Person."
         lead_secondary="Information according to § 5 TMG and details about the content owner."
         show_back=true
       }}
 
-      <section class="details" aria-label="Imprint">
-        <h2>Angaben / Details</h2>
-        <p>
-          Thomas Sauer<br />
-          Lindacher Stra&szlig;e 11<br />
-          73557 Mutlangen<br />
-          Germany
-        </p>
-      </section>
+      <article class="slide page-body">
+        <div class="inner">
+          <dl class="facts">
+            <div class="r">
+              <dt>Angaben / Details</dt>
+              <dd>
+                <address>
+                  Thomas Sauer<br />
+                  <span>
+                    Lindacher Stra&szlig;e 11<br />
+                    73557 Mutlangen<br />
+                    Germany
+                  </span>
+                </address>
+              </dd>
+            </div>
+            <div class="r" style="--i: 1">
+              <dt>Kontakt / Contact</dt>
+              <dd><a href="mailto:mail@t-sauer.io">mail@t-sauer.io</a></dd>
+            </div>
+            <div class="r" style="--i: 2">
+              <dt>Redaktionell verantwortlich / Responsible for content</dt>
+              <dd>Thomas Sauer</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
 
-      <section class="details" aria-label="Contact">
-        <h2>Kontakt / Contact</h2>
-        <p>Email: mail@t-sauer.io</p>
-      </section>
-
-      <section class="details" aria-label="Responsible">
-        <h2>Redaktionell verantwortlich / Responsible For Content</h2>
-        <p>Thomas Sauer</p>
-      </section>
-
-      {{> footer }}
+      <div class="page-foot">{{> footer }}</div>
     </main>
   </body>
 </html>
