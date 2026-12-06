@@ -28,7 +28,7 @@
   --mu: #f2d6bb;
   --ln: #f7efe344;
 }
-.about {
+.focus {
   --bg: #d9a273;
   --fg: #3b2418;
   --ac: #f7efe3;
@@ -36,7 +36,7 @@
   --ln: #3b241855;
   --tile: #e6b88f;
 }
-.focus,
+.about,
 .page-head {
   --bg: #b5532a;
   --fg: #f7efe3;
@@ -701,7 +701,7 @@ a {
   min-height: 0;
 }
 
-/* terracotta like the Focus slide, with the same contour lines behind the title */
+/* terracotta like the About slide, with the Focus slide's contour lines behind the title */
 .page-head {
   padding-top: 9vh;
   padding-bottom: 9vh;
