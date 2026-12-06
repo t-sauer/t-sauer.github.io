@@ -186,7 +186,7 @@ a {
 .label::before {
   content: '';
   width: 28px;
-  height: 1.5px;
+  height: 2px;
   background: currentColor;
 }
 
@@ -305,7 +305,7 @@ a {
 }
 
 .pills li {
-  border: 1.5px solid var(--fg);
+  border: 2px solid var(--fg);
   border-radius: 999px;
   padding: 8px 18px;
   font-size: 15px;
@@ -425,7 +425,7 @@ a {
         var(--ln) 0 1px,
         transparent 1px calc(var(--year) / 12)
       )
-      0 100% / 100% 34% no-repeat;
+      0 100% / 100% 9px no-repeat;
   animation: ruler-drift 6s linear infinite;
 }
 
@@ -542,6 +542,7 @@ a {
   width: var(--yl);
   translate: 0 -50%;
   font-size: 13px;
+  line-height: 20px; /* even, so centring it (-50%) lands on a whole pixel */
   font-weight: 700;
   color: var(--mu);
   transition: color 0.3s;
@@ -670,7 +671,7 @@ a {
   padding: 14px 26px;
   font-weight: 700;
   text-decoration: none;
-  border: 1.5px solid var(--ln);
+  border: 2px solid var(--ln);
   border-radius: 999px;
   transition:
     background 0.25s,
@@ -733,7 +734,7 @@ a {
   display: inline-block;
   margin-bottom: 3rem;
   padding: 8px 16px;
-  border: 1.5px solid var(--ln);
+  border: 2px solid var(--ln);
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
@@ -805,7 +806,7 @@ a {
 
 .facts a {
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
   text-decoration-color: var(--ln);
   transition: text-decoration-color 0.3s;

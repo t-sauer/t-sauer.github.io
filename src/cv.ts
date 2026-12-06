@@ -73,7 +73,9 @@ export const initCv = () => {
   rail.prepend(decor);
 
   const layout = () => {
-    const yearHeight = window.innerWidth < 600 ? 84 : 70;
+    // multiples of 12, so every month is a whole number of pixels (fractional positions make
+    // thin lines flicker in Firefox while the card shrinks); the same as the ruler's --year
+    const yearHeight = window.innerWidth < 600 ? 84 : 72;
     const monthHeight = yearHeight / 12;
     const topOf = (month: number) => (now - month) * monthHeight;
     const height = (now - firstYear * 12 + 1) * monthHeight;
