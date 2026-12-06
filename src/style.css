@@ -141,6 +141,27 @@ a {
   transform-origin: 50% calc(100% - 100svh + 2 * var(--gap));
 }
 
+/* Safari 26 ignores theme-color and tints its bars from fixed/sticky elements touching the
+   screen edges, which picked up the sticky cards' colours. These strips sit over the frame gap
+   so it always finds the frame colour there instead. */
+.edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--gap);
+  background: var(--frame);
+  pointer-events: none;
+}
+
+.edge-top {
+  top: 0;
+}
+
+.edge-bottom {
+  bottom: 0;
+}
+
 /* darkens a card as the next one covers it (opacity is set in JS) */
 .shade {
   position: absolute;
