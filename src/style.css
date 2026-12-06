@@ -186,7 +186,7 @@ a {
 .label::before {
   content: '';
   width: 28px;
-  height: 1.5px;
+  height: 2px;
   background: currentColor;
 }
 
@@ -305,7 +305,7 @@ a {
 }
 
 .pills li {
-  border: 1.5px solid var(--fg);
+  border: 2px solid var(--fg);
   border-radius: 999px;
   padding: 8px 18px;
   font-size: 15px;
